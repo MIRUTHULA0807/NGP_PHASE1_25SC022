@@ -165,3 +165,34 @@ class Main
             System.out.println(year+" is not a Leap year");
     }
 }
+
+
+12. IMPORTANT QUESTION
+import java.util.*;
+class Main
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        int a = sc.nextInt();
+        if(a<=100)
+        {
+            System.out.println(a*10);
+        }
+        else if(a>100 && a<=200)
+        {
+            int b = 100*10 + (200-a)*15;
+            System.out.println(b);
+        }
+        else if(a>200 && a<=300)
+        {
+            int c = 100*10 + 100*15 + (300-a)*20;
+            System.out.println(c);
+        }
+        else
+        {
+            int d = 100*10 + 100*15 + 100*20 + (a-300)*25;
+            System.out.println(d);
+        }
+    }
+}
