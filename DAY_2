@@ -47,3 +47,21 @@ class Main
         System.out.println("Character : "+ c);  //m
     }
 }
+
+
+5. CHECK THE NUMBER IS 0
+import java.util.*;
+class Main
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        int a = sc.nextInt();
+        if(a==0)
+            System.out.println("Equal");
+        else
+            System.out.println("Not Equal");
+    }
+}
+
+
