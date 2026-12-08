@@ -1,0 +1,49 @@
+1. BY USING ESCAPE SEQUENCE 
+public class Main
+{
+ 	public static void main(String[] args) 
+ 	{
+ 		System.out.println("NGP\"CS\"batch");
+    }
+}
+
+
+2. UNIT DIGIT
+import java.util.*;
+class Main
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        int a = sc.nextInt();  // 123456
+        System.out.println("Result:"+(a%10));  //6
+    }
+}
+
+
+3. FLOAT NUMBER
+import java.util.*;
+class Main
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        Float a = sc.nextFloat();  // 2467.534
+        System.out.println("Float Number :" + a);  //2467.534
+        System.out.printf("Default Digit position: %f \n" ,a);  //2467.534000
+        System.out.printf("Digit position: %.2f" ,a);  //2467.53
+    }
+}
+
+
+4. CHARACTER INPUT
+import java.util.*;
+class Main
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        char c = sc.next().charAt(0);  // m
+        System.out.println("Character : "+ c);  //m
+    }
+}
