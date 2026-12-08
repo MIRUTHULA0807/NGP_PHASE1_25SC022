@@ -80,3 +80,88 @@ class Main
             System.out.println(b+" is greater");
     }
 }
+
+
+7. NATURE OF NUMBER
+import java.util.*;
+class Main
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        int a = sc.nextInt();
+        if(a>0)
+            System.out.println("Positive");
+        else if(a<0)
+            System.out.println("Negative");
+        else
+            System.out.println("Zero");
+    }
+}
+
+
+8. DIVISIBLE BY 3
+import java.util.*;
+class Main
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        int a = sc.nextInt();
+        if(a%3==0)
+            System.out.println("DIVISIBLE BY 3");
+        else
+            System.out.println("NOT DIVISIBLE BY 3 AND REMAINDER IS " +(a%3));
+    }
+}
+
+
+9. DIVISIBLE BY 3 & 5 & BOTH
+import java.util.*;
+class Main
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        int a = sc.nextInt();
+        if(a%3==0 && a%5==0)
+            System.out.println("HiHello");
+        else if(a%3==0)
+            System.out.println("Hi");
+        else if(a%5==0)
+            System.out.println("Hello");
+        else
+            System.out.println("Invalid input");
+    }
+}
+
+10. DIVISIBLE BY 3 & 5
+import java.util.*;
+class Main
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        int a = sc.nextInt();
+        if(a%3==0)
+            System.out.print("Hi");
+        if(a%5==0)
+            System.out.print("Hello");
+    }
+}
+
+
+11. LEAP YEAR OR NOT
+import java.util.*;
+class Main
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        int year = sc.nextInt();
+        if(year%400==0 || year%4==0 && year%100!=0)
+            System.out.println(year+" is Leap year");
+        else
+            System.out.println(year+" is not a Leap year");
+    }
+}
