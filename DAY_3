@@ -112,3 +112,118 @@ class Main
         sc.close();
     }
 }
+
+
+5. REDUCE THE NUMBER OF ITERATION IN ABOVE CODING
+import java.util.*;
+class Main
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        for(int i=1;i<=n/2; i++)
+        {
+            if(n%i==0)
+                System.out.print(i+" ");
+        }
+        System.out.print(n);
+        sc.close();
+    }
+}
+
+
+6. FACTORIAL OF GIVEN NUMBER
+import java.util.*;
+class Main
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int fact = 1;
+        for(int i=1;i<=n; i++)
+        {
+            fact = fact*i;
+        }
+        System.out.print(fact);
+        sc.close();
+    }
+}
+
+
+7. MULTIPLICATION TABLE
+import java.util.*;
+class Main
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int a = sc.nextInt();
+        for(int i=1;i<=n; i++)
+        {
+            System.out.println(i+"*"+a+"="+(i*a));
+        }
+        sc.close();
+    }
+}
+
+
+8. WITHOUT USING '*' IN MULTIPLICATION TABLE
+import java.util.*;
+class Main
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int a = sc.nextInt();
+        int ans = 0;
+        for(int i=1;i<=n;i++)
+        {
+            ans = ans+a;
+            System.out.println(i+"*"+a+"="+ans);
+        }
+        sc.close();
+    }
+}
+
+
+9. NUMBER OF DIGITS
+import java.util.*;
+class Main
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int count = 0;
+        while(n!=0)
+        {
+            n = n/10;
+            count++;
+        }
+        System.out.println("No of Digits: "+ count);
+    }
+}
+
+
+10. SUM OF DIGITS
+import java.util.*;
+class Main
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int sum = 0;
+        while(n!=0)
+        {
+            int d = n%10;
+            sum = sum + d;
+            n = n/10;
+        }
+        System.out.println(sum);
+    }
+}
