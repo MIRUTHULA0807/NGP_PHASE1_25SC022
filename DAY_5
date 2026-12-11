@@ -460,12 +460,11 @@ class Main
                 count++;
         }
         for(int i=0;i<count;i++)
-        {
-            System.out.print("0"+" ");
-        }
-        int d = n-count;
-        for(int i=0;i<d;i++)
-        System.out.print("1"+" ");
+        arr[i]=0;
+        for(int i=count;i<n;i++)
+        arr[i]=1;
+        for(int i=0;i<n;i++)
+        System.out.print(arr[i]+" ");
     }
 }
 
