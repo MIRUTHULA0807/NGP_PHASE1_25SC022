@@ -97,6 +97,7 @@ class Main
 }
 
 
+****
 5. ARMSTRONG NUMBER
 import java.util.*;
 class Main
@@ -143,6 +144,7 @@ class Main
         }
     }
 }
+
 
 7. BASE 2 PATTERN
 import java.util.*;
