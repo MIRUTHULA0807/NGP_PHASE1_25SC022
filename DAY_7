@@ -147,4 +147,128 @@ apple
 APPLE
 
 
-8. 
+8. TOGGLE THE STRING
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		String s = sc.nextLine();      
+        for(char ch:s.toCharArray())
+        {
+            if(ch>='a' && ch<='z')
+            System.out.print((char)(ch-32));
+            else if(ch>='A' && ch<='Z')
+            System.out.print((char)(ch+32));
+            else
+            System.out.print(ch);
+        }
+	}
+}
+
+//INPUT
+A@#pPlE
+//OUTPUT
+a@#PpLe
+
+
+9. REVERSE THE GIVEN 
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) 
+	{
+		Scanner sc = new Scanner(System.in);
+		String s = sc.nextLine(); 
+		String rev = " ";
+        for(char ch:s.toCharArray())
+        rev = ch+rev;
+        System.out.print(rev);
+	}
+}
+
+//INPUT
+VARSHINI
+//OUTPUT
+INIHSRAV
+
+
+10. UNIQUE CHARACTERS IN GIVEN ARRAY (DEPENDS ON ASCII VALUES)
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) 
+	{
+		Scanner sc = new Scanner(System.in);
+		String s = sc.nextLine(); 
+		int arr[] = new int[256];
+        for(char ch:s.toCharArray())
+        arr[ch]++;
+        for(int i=0;i<256;i++)
+        {
+            if(arr[i]==1)
+            System.out.print((char)(i));
+        }
+	}
+}
+
+//INPUT
+BOTTLE
+//OUTPUT
+BELO
+
+
+11. FREQUENCY OF GIVEN NUMBER
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) 
+	{
+		Scanner sc = new Scanner(System.in);
+		String s = sc.nextLine(); 
+		int arr[] = new int[256];
+        for(char ch:s.toCharArray())
+        arr[ch]++;
+        for(int i=0;i<256;i++)
+        {
+            if(arr[i]>0)
+            System.out.println((char)(i)+": "+arr[i]);
+        }
+	}
+}
+
+//INPUT
+AAAccbb
+//OUTPUT
+A = 3
+b = 2
+c = 2
+
+
+12. CHECK THE STRING PALINDROME OR NOT
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) 
+	{
+		Scanner sc = new Scanner(System.in);
+		String s = sc.nextLine(); 
+		String rev = "";
+        for(char ch:s.toCharArray())
+        {
+            rev = ch+rev;
+        }
+        if(rev.equals(s))
+        System.out.print("The string is palindrome");
+        else
+        System.out.println("The string is not a palindrome");
+	}
+}
+
+//INPUT
+MOM
+//OUTPUT
+The string is palindrome
+
+
+13. 
