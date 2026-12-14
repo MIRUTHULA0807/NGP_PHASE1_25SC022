@@ -271,4 +271,92 @@ MOM
 The string is palindrome
 
 
-13. 
+13. REVERSE THE STRING WORD BY WORD
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		String s = sc.nextLine(); 
+		String res = "";
+		String a[] = s.split(" ");
+        for(String sr:a)
+        {
+            String rev = "";
+            for(char ch:sr.toCharArray())
+            rev = ch+rev;
+            res = res+rev+" ";
+        }
+        System.out.print(res.trim());
+	}
+}
+
+//INPUT
+Slow and Steady
+//OUTPUT
+wolS dna ydaetS
+
+
+14. APPEND OF TWO STRING USING STRINGBUILDER
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		String s1 = sc.nextLine(); 
+        String s2 = sc.nextLine();
+        StringBuilder sb = new StringBuilder(s1);
+        sb.append(s2);
+        System.out.print(sb);
+	}
+}
+
+//INPUT
+Miru
+thula
+//OUTPUT
+Miruthula
+
+
+15. DELETE STRING FROM STARTING TO ENDING RANGE USING STRINGBUILDER
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		String s1 = sc.nextLine(); 
+        int s = sc.nextInt();
+        int e = sc.nextInt();
+        StringBuilder sb = new StringBuilder(s1);
+        sb.delete(s,e);
+        System.out.print(sb);
+	}
+}
+
+//INPUT
+Wellcome
+2
+5
+//OUTPUT
+Weome
+
+
+16. DELETE GIVEN INDEX VALUE USING STRINGBUILDER
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		String s1 = sc.nextLine(); 
+        int ch = sc.nextInt();
+        StringBuilder sb = new StringBuilder(s1);
+        sb.deleteCharAt(ch);                         //sb.deleteCharAt()
+        System.out.print(sb);
+	}
+}
+
+//INPUT
+Welcome
+4
+//OUTPUT
+Welcme
