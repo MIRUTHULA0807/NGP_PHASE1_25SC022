@@ -1,0 +1,150 @@
+STRING
+1. STRING GET & PRINT
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		String s = sc.next();      //get the single word
+		System.out.print(s);
+	}
+}
+
+//INPUT
+Hi
+//OUTPUT
+Hi
+
+
+2. NUMBER OF CHARACTER PRESENT IN GIVEN STRING
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		String s = sc.nextLine();      //get the sentecne
+		int c=0;
+		for(char ch:s.toCharArray())
+		c++;
+		System.out.print(c);
+	}
+}
+
+//INPUT
+Hello
+//OUTPUT
+5
+
+
+3. COUNT NUMBER OF WORDS 
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		String s = sc.nextLine();                  //IT IS NOT USED THE trim() SO IT THROUGH ERROR(LEADING AND TRAILING SPACE)
+		int c=0;
+		for(char ch:s.toCharArray())
+        {
+            if(ch==' ')
+            c++;
+        }
+		System.out.print("Number of Words : "+(c+1));
+	}
+}
+
+//INPUT
+Hi Hello
+//OUTPUT
+2
+
+
+4. COUNT NUMBER OF WODRS 
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		String s = sc.nextLine().trim();          // HERE WE USE trim() SO IT EXECUTE WITHOUT ERROR(LEADING AND TRAILING SPACE)
+		int c=0;
+		for(char ch:s.toCharArray())
+        {
+            if(ch==' ')
+            c++;
+        }
+		System.out.print("Number of Words : "+(c+1));
+	}
+}
+
+//INPUT
+ Hi Hello
+//OUTPUT
+2
+
+
+5. COUNT VOWELS IN A STRING WITHOUT USING FUNCTION
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		String s = sc.nextLine().trim();      
+		int c=0;
+		for(char ch:s.toCharArray()){
+		if(ch=='a'|| ch=='e'|| ch=='i'|| ch=='o'|| ch=='u'||ch=='A'||ch=='E'||ch=='I'||ch=='O'||ch=='U')
+		c++;
+		}
+		System.out.print("Vowel count = "+c);
+	}
+}
+
+//INPUT
+Miruthula
+//OUTPUT
+Vowel count = 4
+
+
+6. COUNT VOWELS IN A STRING USING FUNCTION
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		String s = sc.nextLine().toUpperCase();          //FUNCTION
+		int c=0;
+		for(char ch:s.toCharArray()){
+		if(ch=='A'||ch=='E'||ch=='I'||ch=='O'||ch=='U')
+		c++;
+		}
+		System.out.print("Vowel count = "+c);
+	}
+}
+
+//INPUT
+Miruthula
+//OUTPUT
+Vowel count = 4
+
+
+7. CONVERTS LOWERCASE TO UPPERCASE
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		String s = sc.nextLine();      
+        for(char ch:s.toCharArray())
+        {
+            ch=(char)(ch-32);                   //LOGIC (Ch+32) CONVERTS UPPERCASE TO LOWERCASE
+            System.out.print(ch);
+        }
+	}
+}
+
+//INPUT
+apple
+//OUTPUT
+APPLE
+
+
+8. 
