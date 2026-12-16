@@ -162,4 +162,69 @@ public class Main
 Simple Interest: 4000
 
 
-7. 
+7. METHOD WITH NO ARGUMENT AND NO RETURN TYPE (PERFECT SQUARE)
+import java.util.*;
+class Main
+{
+    void ps()
+    {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int x=0;
+        for(int i=1;i<=n/2;i++)
+        {
+            if(i*i==n)
+            {
+                x=1;
+                System.out.print("Perfect square");
+                break;
+            }
+        }
+        if(x==0)
+        System.out.print("Not a Perfect Square");
+    }
+    public static void main(String[] args)
+    {
+        Main obj = new Main();
+        obj.ps();
+    }
+}
+
+//INPUT
+9
+//OUTPUT
+Perfect square
+
+
+8. METHOD WITH ARGUMENT AND NO RETURN TYPE (PERFECT CUBE)
+import java.util.*;
+class Main
+{
+    void ps(int n)
+    {
+        int x=0;
+        for(int i=1;i<=n/2;i++)
+        {
+            if(i*i*i==n)
+            {
+                x=1;
+                System.out.print("Perfect Cube");
+                break;
+            }
+        }
+        if(x==0)
+        System.out.print("Not a Perfect Cube");
+    }
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        Main obj = new Main();
+        obj.ps(n);
+    }
+}
+
+//INPUT
+27
+//OUTPUT
+Perfect Cube
