@@ -67,7 +67,7 @@ target = 5
 2
 
 
-3. SORTING GIVEN ARRAY
+3. BUBBLE SORTING 
 import java.util.*;
 public class Main
 {
