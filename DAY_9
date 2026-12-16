@@ -134,8 +134,8 @@ Area of Rectangle: 25
 import java.util.*;
 public class Main
 {
-    int pr,ra,ti;
-    Main(int p,int r,int t) 
+    double pr,ra,ti;
+    Main(double p,double r,double t) 
     {
         this.pr = p;
         this.ra = r;
@@ -148,9 +148,9 @@ public class Main
 	public static void main(String[] args)
 	{
 	    Scanner sc = new Scanner(System.in);
-	    int p = sc.nextInt();
-	    int r = sc.nextInt();
-	    int t = sc.nextInt();
+	    double p = sc.nextInt();
+	    double r = sc.nextInt();
+	    double t = sc.nextInt();
 		Main obj1 = new Main(p,r,t);
 		obj1.display();
 	}
