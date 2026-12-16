@@ -1,0 +1,165 @@
+1. CONSTRUCTOR
+import java.util.*;
+public class Main
+{
+    Main()
+    {
+        System.out.println("Constructor is working");
+    }
+	public static void main(String[] args) {
+		Main obj = new Main();
+		System.out.println("Hi");
+	}
+}
+
+//OUTPUT
+Constructor is working
+Hi
+
+
+2. DEFAULT CONSTRUCTOR
+import java.util.*;
+public class Main
+{
+    int add;
+    String name;
+    Main()
+    {
+        System.out.println(add+" "+name+" ");
+    }
+	public static void main(String[] args)
+	{
+		Main obj = new Main();
+	}
+}
+
+//OUTPUT
+0 NULL
+
+
+3. PARAMETERIZED CONSTRUCTOR
+import java.util.*;
+public class Main
+{
+    int id;
+    String name;
+    Main(int n,String s)
+    {
+        this.id = n;
+        this.name = s;
+        System.out.println(id+" "+name);
+    }
+	public static void main(String[] args)
+	{
+	    Scanner sc = new Scanner(System.in);
+	    int n = sc.nextInt();
+	    String s = sc.nextLine();
+		Main obj = new Main(n,s);
+	}
+}
+
+//INPUT
+22 MIRU
+//OUTPUT
+22 MIRU
+
+
+4. COPY CONSTRUCTOR
+import java.util.*;
+public class Main
+{
+    int id;
+    String name;
+    Main(int n,String s)
+    {
+        this.id = n;
+        this.name = s;
+    }
+    Main(Main obj1)
+    {
+        obj1.id = 22;
+    }
+    void display()
+    {
+        System.out.print(id+" "+name);
+    }
+	public static void main(String[] args)
+	{
+	    Scanner sc = new Scanner(System.in);
+	    int n = sc.nextInt();
+	    String s = sc.nextLine();
+		Main obj1 = new Main(n,s);
+		Main obj2 = new Main(obj1);
+		obj1.display();
+	}
+}
+
+//INPUT
+212 MIRU
+//OUTPUT
+22 MIRU
+
+
+5. CALCULATE AREA OF RECTANGLE USING CONSTRUCTOR
+import java.util.*;
+public class Main
+{
+    int l, b;
+    Main(int n,int s)
+    {
+        this.l = n;
+        this.b = s;
+    }
+    void display()
+    {
+        System.out.print("Area of Rectangle: "+ l*b);
+    }
+	public static void main(String[] args)
+	{
+	    Scanner sc = new Scanner(System.in);
+	    int n = sc.nextInt();
+	    int s = sc.nextInt();
+		Main obj1 = new Main(n,s);
+		obj1.display();
+	}
+}
+
+//INPUT
+5 5
+//OUTPUT
+Area of Rectangle: 25
+
+
+6. SIMPLE INTEREST
+import java.util.*;
+public class Main
+{
+    int pr,ra,ti;
+    Main(int p,int r,int t) 
+    {
+        this.pr = p;
+        this.ra = r;
+        this.ti = t;
+    }
+    void display()
+    {
+        System.out.print("Simple Interest: "+ (pr*ra*ti)/100);
+    }
+	public static void main(String[] args)
+	{
+	    Scanner sc = new Scanner(System.in);
+	    int p = sc.nextInt();
+	    int r = sc.nextInt();
+	    int t = sc.nextInt();
+		Main obj1 = new Main(p,r,t);
+		obj1.display();
+	}
+}
+
+//INPUT
+2000 100 2
+//OUTPUT
+Simple Interest: 4000
+
+
+7. 
