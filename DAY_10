@@ -32,4 +32,245 @@ Old
 New
 
 
-2. 
+2. MULTILEVEL INHERITANCE
+import java.util.*;
+class Grandfather
+{
+    void gen1()
+    {
+        System.out.println("Silver");
+    }
+}
+class Father extends Grandfather
+{
+    void gen2()
+    {
+        System.out.println("Gold");
+    }
+}
+class Son extends Father
+{
+    void genz()
+    {
+        System.out.println("Diamond");
+    }
+}
+class Main
+{
+    public static void main(String[] args)
+    {
+        System.out.println("Multilevel Inheritance");
+        System.out.println("Son Properties");
+        Son obj = new Son();
+        obj.genz();
+        obj.gen2();
+        obj.gen1();
+        System.out.println("Father Properties");
+        Father obj1 = new Father();
+        obj1.gen2();
+        obj1.gen1();
+        System.out.println("Grandfather Properties");
+        Grandfather obj2 = new Grandfather();
+        obj2.gen1();
+    }
+}
+
+//OUTPUT
+Multilevel Inheritance
+Son Properties
+Diamond
+Gold
+Silver
+Father Properties
+Gold
+Silver
+Grandfather Properties
+Silver
+
+
+3. HIERACHICAL INHERITANCE
+import java.util.*;
+class Father 
+{
+    void gen2()
+    {
+        System.out.println("Gold");
+    }
+}
+class Son extends Father
+{
+    void genz()
+    {
+        System.out.println("Diamond");
+    }
+}
+class Daughter extends Father
+{
+    void genz1()
+    {
+        System.out.println("Platinum");
+    }
+}
+class Main
+{
+    public static void main(String[] args)
+    {
+        System.out.println("Hierarchical Inheritance");
+        System.out.println("Daughter Properties");
+        Daughter ob = new Daughter();
+        ob.genz1();
+        ob.gen2();
+        System.out.println("Son Properties");
+        Son obj = new Son();
+        obj.genz();
+        obj.gen2();
+        System.out.println("Father Properties");
+        Father obj1 = new Father();
+        obj1.gen2();
+
+    }
+}
+
+//OUTPUT
+Hierarchical Inheritance
+Daughter Properties
+Platinum
+Gold
+Son Properties
+Diamond
+Gold
+Father Properties
+Gold
+
+
+4. HYBRID INHERITANCE
+import java.util.*;
+class Grandfather
+{
+    void gen1()
+    {
+        System.out.println("Silver");
+    }
+}
+class Father extends Grandfather
+{
+    void gen2()
+    {
+        System.out.println("Gold");
+    }
+}
+class Mother extends Father
+{
+    void gen3()
+    {
+        System.out.println("Cash");
+    }
+}
+class Son extends Father
+{
+    void gen4()
+    {
+        System.out.println("Diamond");
+    }
+}
+class Main
+{
+    public static void main(String[] args)
+    {
+        System.out.println("Hybrid Inheritance");
+        System.out.println("Son Properties");
+        Son obj1 = new Son();
+        obj1.gen1();
+        obj1.gen2();
+        obj1.gen4();
+        System.out.println("Father Properties");
+        Father obj2 = new Father();
+        obj2.gen1();
+        obj2.gen2();
+        System.out.println("Mother Properties");
+        Mother obj3 = new Mother();
+        obj3.gen2();
+        obj3.gen3();
+        System.out.println("Grandfather Properties");
+        Grandfather obj4 = new Grandfather();
+        obj4.gen1();
+    }
+}
+
+//OUTPUT
+Hybrid Inheritance
+Son Properties
+Silver 
+Gold
+Diamond
+Father Properties
+Silver
+Gold
+Mother Properties
+Silver
+Gold
+Cash
+Grandfather Properties
+Silver
+
+
+5. FINAL KEYWORD IN CLASS 
+import java.util.*;
+final class Grandfather
+{
+    void gen1()
+    {
+        System.out.println("Silver");
+    }
+}
+class Father extends Grandfather
+{
+    void gen2()
+    {
+        System.out.println("Gold");
+    }
+}
+class Mother extends Father
+{
+    void gen3()
+    {
+        System.out.println("Cash");
+    }
+}
+class Son extends Father
+{
+    void gen4()
+    {
+        System.out.println("Diamond");
+    }
+}
+class Main
+{
+    public static void main(String[] args)
+    {
+        System.out.println("Hybrid Inheritance");
+        System.out.println("Son Properties");
+        Son obj1 = new Son();
+        obj1.gen1();
+        obj1.gen2();
+        obj1.gen4();
+        System.out.println("Father Properties");
+        Father obj2 = new Father();
+        obj2.gen1();
+        obj2.gen2();
+        System.out.println("Mother Properties");
+        Mother obj3 = new Mother();
+        obj3.gen1();
+        obj3.gen2();
+        obj3.gen3();
+        System.out.println("Grandfather Properties");
+        Grandfather obj4 = new Grandfather();
+        obj4.gen1();
+    }
+}
+
+//OUTPUT
+Error : cannot inherit from final GrandFather
+
+
+6. 
