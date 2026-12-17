@@ -330,3 +330,88 @@ class Main
 
 
 7. 
+import java.util.*;
+class CoinLedger
+{
+    private int balance;
+    CoinLedger(int initial)
+    {
+        this.balance = initial;
+        System.out.println("Initial Balance: "+this.balance);
+    }
+    void addCoins(int amount)
+    {
+        this.balance += amount;
+    }
+    public int getBalance()
+    {
+        return this.balance;
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int initial = sc.nextInt();
+        int n = sc.nextInt();
+        CoinLedger ledger = new CoinLedger(initial);
+        for(int i=0;i<n;i++){
+        int coins = sc.nextInt();
+        ledger.addCoins(coins);
+        }
+        System.out.println("Final Balance: "+ledger.getBalance());
+    }
+}
+
+
+8. 
+import java.util.*;
+class Vehicle
+{
+    String s;
+    int n;
+    Vehicle(String type,int speed)
+    {
+        this.s = type;
+        this.n=speed;
+    }
+    void display()
+    {
+        System.out.println("Type: "+s+" Speed: "+n);
+    }
+}
+class Car extends Vehicle
+{
+    Car(int speed)
+    {
+        super("Car", speed);
+    }
+}
+class Bike extends Vehicle
+{
+    Bike(int speed)
+    {
+        super("Bike", speed);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        for(int i=0;i<n;i++)
+        {
+            String type = sc.next();
+            int speed = sc.nextInt();
+            if(type.equalsIgnoreCase("Car"))
+            {
+                Car c = new Car(speed);
+                c.display();
+            }
+            else if(type.equalsIgnoreCase("Bike")){
+            Bike b = new Bike(speed);
+            b.display();
+            }
+        }
+        
+        sc.close();
+    }
+}
