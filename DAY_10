@@ -274,3 +274,59 @@ Error : cannot inherit from final GrandFather
 
 
 6. 
+import java.util.*;
+class BankAccount
+{
+    private String AccountHolder;
+    private double balance;
+    BankAccount(String name, double balance)
+    {
+        this.AccountHolder = name;
+        if(balance>0)
+        this.balance = balance;
+    }
+    public String getAccountHolder()
+    {
+        return AccountHolder;
+    }
+    public double getBalance()
+    {
+        return balance;
+    }
+    public void deposite (double amount)
+    {
+        if(amount>0)
+        {
+            balance = balance+amount;
+            System.out.println("Amount Deposited: ");
+        }
+        else
+        System.out.println("Invalid balance or Invalid amount");
+    }
+    public void withdraw(double amount)
+    {
+        if(amount>0 && amount<=balance)
+        {
+            balance = balance-amount;
+            System.out.println("Withdraw Successful");
+        }
+        else
+        System.out.println("Insufficient balance");
+    }
+}
+class Main
+{
+    public static void main(String[] args)
+    {
+        BankAccount obj = new BankAccount("abc",10000);
+        System.out.println(obj.getAccountHolder());
+        System.out.println(obj.getBalance());
+        obj.deposite(5000);
+        System.out.println("Balance after Deposite: "+obj.getBalance());
+        obj.withdraw(3000);
+        System.out.println("Balance after withdraw : "+obj.getBalance());
+    }
+}
+
+
+7. 
