@@ -1,0 +1,35 @@
+1. SINGLE INHERITENCE
+import java.util.*;
+class Grandfather
+{
+    void gen1()
+    {
+        System.out.println("Old");
+    }
+}
+class Father extends Grandfather
+{
+    void gen2()
+    {
+        System.out.println("New");
+    }
+}
+class Main
+{
+    public static void main(String[] args)
+    {
+        Father obj1 = new Father();
+        Grandfather obj2 = new Grandfather();
+        obj2.gen1();
+        obj1.gen1();
+        obj1.gen2();
+    }
+}
+
+//OUTPUT
+Old
+Old
+New
+
+
+2. 
