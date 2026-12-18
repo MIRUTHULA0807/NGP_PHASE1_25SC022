@@ -1,1 +1,292 @@
+POLYMORPHISM
+1. METHOD OVERLODING (DIFFERENT NUMBER OF PARAMETERS)
+import java.util.*;
+public class Main
+{
+    void add(int a , int b)
+    {
+        System.out.println("Add : "+(a+b));
+    }
+    void add(int a, int b, int c)
+    {
+        System.out.println("Add : "+(a+b+c));
+    }
+	public static void main(String[] args) 
+	{
+	    Scanner sc = new Scanner(System.in);
+	    int a = sc.nextInt();
+	    int b = sc.nextInt();
+	    int c = sc.nextInt();
+		Main obj = new Main();
+		obj.add(a,b);
+		obj.add(a,b,c);
+	}
+}
 
+//INPUT
+1 2 3
+//OUTPUT
+Add : 3
+Add : 6
+
+
+2. METHOD OVERLODING (DIFFERENT TYPES OF PARAMETERS)
+import java.util.*;
+public class Main
+{
+    void display(int a , float b)
+    {
+        System.out.println(a+" "+b);
+    }
+    void display(double c, char d)
+    {
+        System.out.println(c+" "+d);
+    }
+	public static void main(String[] args) 
+	{
+	    Scanner sc = new Scanner(System.in);
+	    int a = sc.nextInt();
+	    float b = sc.nextFloat();
+	    double c = sc.nextDouble();
+	    char d = sc.next().charAt(0);
+		Main obj = new Main();
+		obj.display(a,b);
+		obj.display(c,d);
+	}
+}
+
+//INPUT
+2 4.3 5.44 A
+//OUTPUT
+2 4.3
+5.44 A
+
+
+3. METHOD OVERLODING (DIFFERENT ORDER OF PARAMETERS)
+import java.util.*;
+public class Main
+{
+    void display(int a , char b)
+    {
+        System.out.println(a+" "+b);
+    }
+    void display(char b, int a)
+    {
+        System.out.println(b+" "+a);
+    }
+	public static void main(String[] args) 
+	{
+	    Scanner sc = new Scanner(System.in);
+	    int a = sc.nextInt();
+	    char b = sc.next().charAt(0);
+		Main obj = new Main();
+		obj.display(a,b);
+		obj.display(b,a);
+	}
+}
+
+//INPUT
+22 M
+//OUTPUT
+22 M
+M 22
+
+
+4. STUDENT DETAILS
+import java.util.*;
+class Student
+{
+    String name;
+    int reg;
+    int mak;
+    Student(String name,int reg)
+    {
+        this.name = name;
+        this.reg = reg;
+    }
+    int CalculateTotal(int mark1,int mark2)
+    {
+        return mark1+mark2;
+    }
+    int CalculateTotal(int mark1, int mark2, int mark3)
+    {
+        return mark1+mark2+mark3;
+    }
+    int CalculateTotal(int mark1,int mark2, int mark3, int mark4)
+    {
+        return mark1+mark2+mark3+mark4;
+    }
+    void display(int sum)
+    {
+        System.out.println("----Student Details----");
+        System.out.println("Enter student name: "+name);
+        System.out.println("Enter register number: "+reg);
+        System.out.println("Total Mark: "+sum);
+    }
+	public static void main(String[] args) 
+	{
+	    Scanner sc = new Scanner(System.in);
+	    System.out.println("Enter student name: ");
+	    String name = sc.nextLine();
+	    System.out.println("Enter register number: ");
+	    int reg = sc.nextInt();
+	    Student obj = new Student(name,reg);
+	    System.out.println("Enter Number of subjects: ");
+	    int total = sc.nextInt();
+	    int sum =0;
+	    int mark1,mark2,mark3,mark4;
+	    switch(total)
+	    {
+	        case 2:
+	            System.out.println("Enter Mark1: ");
+	            mark1 = sc.nextInt();
+	            System.out.println("Enter Mark2: ");
+	            mark2 = sc.nextInt();
+	            sum = obj.CalculateTotal(mark1,mark2);
+	            break;
+	        case 3:
+	            System.out.println("Enter Mark1: ");
+	            mark1 = sc.nextInt();
+	            System.out.println("Enter Mark2: ");
+	            mark2 = sc.nextInt();
+	            System.out.println("Enter Mark3: ");
+	            mark3 = sc.nextInt();
+	            sum = obj.CalculateTotal(mark1,mark2,mark3);
+	            break;
+	        case 4:
+	            System.out.println("Enter Mark1: ");
+	            mark1 = sc.nextInt();
+	            System.out.println("Enter Mark2: ");
+	            mark2 = sc.nextInt();
+	            System.out.println("Enter Mark3: ");
+	            mark3 = sc.nextInt();
+	            System.out.println("Enter Mark4: ");
+	            mark4 = sc.nextInt();
+	            sum = obj.CalculateTotal(mark1,mark2,mark3,mark4);
+	            break;
+	        default:
+	        System.out.println("Invalid Input");
+	        break;
+	    }
+	    obj.display(sum);
+	}
+}
+
+
+
+5. METHOD OVERRIDING 
+import java.util.*;
+class Payment
+{
+    void pay()
+    {
+        System.out.println("Payment should be procesed by bank");
+    }
+}
+class gpay extends Payment
+{
+    void pay()
+    {
+        System.out.println("Thanks for using Gpay");
+    }
+}
+class paytm extends Payment 
+{
+    void pay()
+    {
+        System.out.println("Thanks for using Paytm ");
+    }
+}
+class Main
+{
+    public static void main (String[] args) {
+        Payment obj = new gpay();
+        obj.pay();
+        Payment obj1 = new paytm();
+        obj1.pay();
+    }
+}
+
+//OUTPUT
+Thanks for using Gpay
+Thanks for using Paytm 
+
+
+6. SHAPE AREA CALCULATOR (METHOD OVERRIDING)
+import java.util.*;
+class Shape
+{
+    Shape()
+    {
+        System.out.println("Shape Area Calculator");
+    }
+}
+class Circle extends Shape
+{
+    double ra;
+    Circle(double ra)
+    {
+        this.ra = ra;
+    }
+    void CalculateArea()
+    {
+        double area= 3.14*ra*ra;
+        System.out.println("Circle Area: "+area);
+    }
+}
+class Rectangle extends Shape
+{
+    double l,b;
+    Rectangle(double l, double b)
+    {
+        this.l=l;
+        this.b=b;
+    }
+    void CalculateArea()
+    {
+        double area = l*b;
+        System.out.println("Rectangle Area: "+area);
+    }
+}
+class Triangle extends Shape
+{
+    double bt,h;
+    Triangle(double bt,double h)
+    {
+        this.bt=bt;
+        this.h=h;
+    }
+    void CalculateArea()
+    {
+        double area = 0.5*bt*h;
+        System.out.println("Triangle Area: "+area);
+    }
+}
+class Main
+{
+    public static void main (String[] args) 
+    {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter radius: ");
+        double ra = sc.nextDouble();
+        System.out.println("Enter length: ");
+        double l = sc.nextDouble();
+        System.out.println("Enter breath: ");
+        double b = sc.nextDouble();
+        System.out.println("Enter base: ");
+        double bt = sc.nextDouble();
+        System.out.println("Enter height: ");
+        double h = sc.nextInt();
+        Circle cc = new Circle(ra);
+        Rectangle rr = new Rectangle(l,b);
+        Triangle tt = new Triangle(bt,h);
+        System.out.println("------------AREA RESULTS-----------\n");
+        cc.CalculateArea();
+        rr.CalculateArea();
+        tt.CalculateArea();
+    }
+}
+
+
+
+7. 
