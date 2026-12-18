@@ -289,4 +289,72 @@ class Main
 
 
 
-7. 
+7. ABSTRACT METHOD
+import java.util.*;
+abstract class Vehicle
+{
+    abstract void Start();
+}
+class car extends Vehicle
+{
+    void Start()
+    {
+        System.out.println("Car starts by using key");
+    }
+}
+class Bike extends Vehicle
+{
+    void Start()
+    {
+        System.out.println("Bike starts by using self start");
+    }
+}
+class Main
+{
+    public static void main(String[] args)
+    {
+        car obj1 = new car();
+        obj1.Start();
+        Bike obj2 = new Bike();
+        obj2.Start();
+    }
+}
+
+//OUTPUT
+Car starts by using key
+Bike starts by using self start
+
+
+8. INTERFACE CONCEPT
+import java.util.*;
+interface Camera
+{
+    void photo();
+}
+interface Music
+{
+    void playsongs();
+}
+class vivo implements Camera,Music
+{
+    public void photo()
+    {
+        System.out.println("Clarity is good");
+    }
+    public void playsongs()
+    {
+        System.out.println("Sound is good");
+    }
+}
+class Main
+{
+    public static void main (String[] args) {
+        vivo obj = new vivo();
+        obj.photo();
+        obj.playsongs();
+    }
+}
+
+//OUTPUT
+Clarity is good
+Sound is good
