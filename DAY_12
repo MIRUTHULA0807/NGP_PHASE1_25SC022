@@ -427,3 +427,64 @@ public class Main {
     }
 }
 
+
+15. MOVE ZEROES
+class Solution {
+    public void moveZeroes(int[] nums) {
+        int ct=0;
+        for(int i=0;i<nums.length;i++)
+        {
+            if(nums[i]!=0)
+            {
+            nums[ct]=nums[i];
+            ct++;
+            }
+        }
+        for(int i=ct;i<nums.length;i++)
+        nums[i]=0;
+        for(int i=0;i<nums.length;i++)
+        System.out.print(nums[i]+" ");
+    }
+}
+
+//INPUT
+0 1 0 13 2
+//OUTPUT
+1 13 2 0 0
+
+
+16. 
+import java.util.*;
+class Main
+{
+    public static void main (String[] args) 
+    {
+        Stack<Integer> st = new Stack<>();
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        for(int i=0;i<n;i++)
+        {
+            st.add(sc.nextInt());
+        }
+        System.out.println("1. push(10,20,30) : "+st);
+        System.out.println("2. pop() : "+st.pop());
+        System.out.println("   Stack after pop() : "+st);
+        System.out.println("3. peek() : "+st.peek());
+        System.out.println("4. empty() : "+st.empty());
+        System.out.println("5. search() : "+st.search(10));
+        st.add(40);
+        System.out.println("6. add() : "+st);
+        System.out.println("7. get() : "+st.get(1));
+        st.set(1,100);
+        System.out.println("8. set() : "+st);
+        System.out.println("9. contains() : "+st.contains(100));
+        st.remove(1);
+        System.out.println("10. remove(int index) : "+st);
+        System.out.println("11. remove(object o) : "+st.remove(Integer.valueOf(40)));
+        st.clear();
+        System.out.println("12. clear all : "+st);
+        System.out.println("13. Size() : "+st.size());
+        System.out.println("14. isEmpty() : "+st.isEmpty());
+        System.out.println("15. firstElement() : "+st.firstElement());
+    }
+}
