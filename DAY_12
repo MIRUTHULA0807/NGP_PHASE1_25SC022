@@ -249,4 +249,144 @@ false
 2
 
 
-11. 
+11. LINKED LIST (ALL FUNCTION)
+import java.util.*;
+class Main
+{
+    public static void main (String[] args) 
+    {
+        LinkedList obj = new LinkedList();
+        obj.add(10);
+        obj.add(20);
+        System.out.println("1. List: "+obj);
+        obj.addFirst("Hello");
+        System.out.println("2. addFirst(Hello) : "+obj);
+        obj.addLast(30);
+        System.out.println("3. addLast(30) : "+obj);
+        obj.get(2);
+        System.out.println("4. get(2) : "+obj);
+        System.out.println("5. getFirst : "+obj.getFirst());
+        System.out.println("6. getLast : "+obj.getLast());
+        obj.set(1, 100);
+        System.out.println("7. set(1, 100) : "+obj);
+        obj.remove(2);
+        System.out.println("8. remove(2) : "+obj);
+        obj.removeFirst();
+        System.out.println("9. removeFirst() : "+obj);
+        obj.removeLast();
+        System.out.println("10. removeLast() : "+obj);
+        System.out.println("11. contains(100) : "+obj.contains(100));
+        System.out.println("12. size() : "+obj.size());
+        obj.clear();
+        System.out.println("13. clear() : "+obj);
+        System.out.println("14. isEmpty() : "+obj.isEmpty());
+    }
+}
+
+//OUTPUT
+1. List: [10, 20]
+2. addFirst(Hello) : [Hello, 10, 20]
+3. addLast(30) : [Hello, 10, 20, 30]
+4. get(2) : [Hello, 10, 20, 30]
+5. getFirst : Hello
+6. getLast : 30
+7. set(1, 100) : [Hello, 100, 20, 30]
+8. remove(2) : [Hello, 100, 30]
+9. removeFirst() : [100, 30]
+10. removeLast() : [100]
+11. contains(100) : true
+12. size() : 1
+13. clear() : []
+14. isEmpty() : true
+
+
+12. ARRAYLIST (STUDENT MARK PRINT AND AVERAGE) 
+import java.util.*;
+class Main
+{
+	public static void main (String[] args)
+	{
+		ArrayList<Integer> obj = new ArrayList();
+		Scanner sc = new Scanner(System.in);
+		int n = sc.nextInt();
+		int total=0;
+		System.out.println("Enter "+n+" Marks: ");
+		for(int i=0;i<n;i++)
+		{
+		    obj.add(sc.nextInt());
+		}
+		for(int marks:obj)
+		{
+		    System.out.println("Marks: "+marks);
+		    total=total+marks;
+		}
+		System.out.println("Total Marks: "+total);
+		double avg = (double)(total/n);
+		System.out.println("Average Mark: "+avg);
+	}
+}
+
+//INPUT
+5
+88 89 87 88 89
+//OUTPUT
+Marks: 88
+Marks: 89
+Marks: 87
+Marks: 88
+Marks: 89
+Total Marks: 441
+Average Mark: 88.0
+
+
+13. SUPERMARKET TOTAL BILL 
+import java.util.*;
+class Main
+{
+	public static void main (String[] args)
+	{
+		ArrayList<Integer> obj = new ArrayList();
+		Scanner sc = new Scanner(System.in);
+		int n = sc.nextInt();
+		int total=0;
+		double bill=0;
+		System.out.println("Enter "+n+" Product Price: ");
+		for(int i=0;i<n;i++)
+		{
+		    obj.add(sc.nextInt());
+		}
+		System.out.println("Product Prices: ");
+        for(int price:obj)
+        {
+            System.out.println(price);
+            total = total+price;
+        }
+        System.out.println("Total Amount : Rs. "+total);
+        if(total<1000)
+        {
+            System.out.println("Discount: 0");
+            System.out.println("Discount Amount: Rs. 0");
+            System.out.println("Final Bill Amount: Rs. "+total);
+        }
+        else if(total>=1000 && total<3000)
+        {
+            bill = total*0.1;
+            System.out.println("Discount: 10%");
+            System.out.println("Discount Amount: Rs. "+(int)bill);
+        }
+        else if(total>=3000 && total<5000)
+        {
+            bill = total*0.15;
+            System.out.println("Discount: 15%");
+            System.out.println("Discount Amount: Rs. "+(int)bill);   
+        }
+        else if(total>=5000)
+        {
+            bill = total*0.2;
+            System.out.println("Discount: 20%");
+            System.out.println("Discount Amount: Rs. "+(int)bill);
+        }
+        double fin = total-bill;
+        System.out.println("Final Bill Amount: Rs. "+(int)fin);
+	}
+}
