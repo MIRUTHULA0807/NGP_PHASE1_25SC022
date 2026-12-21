@@ -163,4 +163,90 @@ class Main
 10 20 30 50
 
 
-8. 
+8. ARRAYLIST (BY REMOVE SPECIFIC VALUE AND SIZE OF FINAL LIST)
+import java.util.*;
+class Main
+{
+    public static void main (String[] args) {
+        ArrayList obj = new ArrayList();
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        for(int i=0;i<n;i++)
+        obj.add(sc.nextInt());
+        System.out.println(obj);
+        obj.set(1,100);
+        System.out.println(obj);
+        obj.remove(Integer.valueOf(100));
+        System.out.println(obj);
+        System.out.println(obj.size());
+    }
+}
+
+//INPUT
+5
+10 20 30 40 50
+//OUTPUT
+[10, 20, 30, 40, 50]
+[10, 100, 30, 40, 50]
+[10, 30, 40, 50]
+4
+
+
+9. ARRAYLIST (CHECK THE LIST IS EMPTY AND CLEAR ALL DATA)
+import java.util.*;
+class Main
+{
+    public static void main (String[] args) {
+        ArrayList obj = new ArrayList();
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        for(int i=0;i<n;i++)
+        obj.add(sc.nextInt());
+        System.out.println(obj);
+        System.out.println(obj.size());
+        System.out.println(obj.contains(20));
+        obj.clear();
+        System.out.println(obj);
+        System.out.println(obj.isEmpty());
+    }
+}
+
+//INPUT
+5
+10 20 30 40 50
+//OUTPUT
+[10, 20, 30, 40, 50]
+5
+true
+[]
+true
+
+
+10. ARRAYLIST TO FIND THE INDEX POSITION OF SPECIFIC NUMBER (first and last indext)
+import java.util.*;
+class Main
+{
+    public static void main (String[] args) {
+        ArrayList obj = new ArrayList();
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        for(int i=0;i<n;i++)
+        obj.add(sc.nextInt());
+        System.out.println(obj);
+        System.out.println(obj.isEmpty());
+        System.out.println(obj.indexOf(10));
+        System.out.println(obj.lastIndexOf(10));
+    }
+}
+
+//INPUT
+5
+10 20 10 40 50
+//OUTPUT
+[10, 20, 10, 40, 50]
+false
+0
+2
+
+
+11. 
