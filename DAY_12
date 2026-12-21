@@ -390,3 +390,17 @@ class Main
         System.out.println("Final Bill Amount: Rs. "+(int)fin);
 	}
 }
+
+//INPUT
+
+//OUTPUT
+Product Prices:
+500
+1200
+800
+1500
+1000
+Total Amount: Rs. 5000
+Discount: 20%
+Discount Amount: Rs. 1000
+Final Bill Amount: Rs. 4000
