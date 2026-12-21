@@ -453,7 +453,7 @@ class Solution {
 1 13 2 0 0
 
 
-16. 
+16. STACK 
 import java.util.*;
 class Main
 {
@@ -488,3 +488,91 @@ class Main
         System.out.println("15. firstElement() : "+st.firstElement());
     }
 }
+
+
+17. PRACTICE QUESTION 
+import java.util.*;
+public class Main 
+{
+    public static void main(String[] args) 
+	{
+        ArrayList<Integer> obj = new ArrayList();
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        for(int i=0;i<n;i++)
+        {
+            obj.add(sc.nextInt());
+        }
+        int r = sc.nextInt();
+        for(int i=obj.size()-1;i>=0;i--)
+        {
+            if(obj.get(i)==r)
+            obj.remove(i);
+        }
+        if(obj.isEmpty())
+            System.out.print("Empty List");
+        else
+        {
+            for(int m:obj)
+            System.out.print(m+" ");
+        }
+        sc.close();
+    }
+}
+
+//INPUT
+7
+10 20 30 20 40 20 50
+//OUTPUT
+10 30 40 50
+
+
+18. PRACTICE QUESTION (POSITIVE AND NEGATIVE)
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        ArrayList<Integer> obj = new ArrayList();
+        ArrayList<Integer> pos = new ArrayList();
+        ArrayList<Integer> neg = new ArrayList();
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        for(int i=0;i<n;i++)
+        {
+            int x = sc.nextInt();
+            obj.add(x);
+            if(x>0)
+            {
+                pos.add(x);
+            }
+            else if(x<0)
+            {
+                neg.add(x);
+            }
+        }
+        int i=0,j=0;
+        while(i<pos.size()&&j<neg.size())
+        {
+            System.out.print(pos.get(i)+" ");
+            System.out.print(neg.get(j)+" ");
+            i++;
+            j++;
+        }
+        while(i<pos.size())
+        {
+            System.out.print(pos.get(i)+" ");
+            i++;
+        }
+        while(j<neg.size())
+        {
+            System.out.print(neg.get(j)+" ");
+            j++;
+        }
+        sc.close();
+    }
+}
+
+//INPUT
+5
+1 2 -1 -5
+//OUTPUT
+1 -1 2 -5
