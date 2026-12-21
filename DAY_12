@@ -1,3 +1,166 @@
+1. ARRAYLIST 
+import java.util.*;
+class Main
+{
+    public static void main (String[] args) {
+        ArrayList obj = new ArrayList();
+        obj.add(10);
+        obj.add(20);
+        obj.add(30.5);
+        obj.add(40.9);
+        obj.add("Hello");
+        obj.add('A');
+        System.out.print(obj);
+    }
+}
+
+//OUTPUT
+[10, 20, 30.5, 40.9, Hello, A]
 
 
+2. ARRAYLIST USING SCANNER(INPUT FROM USER)
+import java.util.*;
+class Main
+{
+    public static void main (String[] args) {
+        ArrayList obj = new ArrayList();
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        for(int i=0;i<n;i++)
+        obj.add(sc.next());
+        System.out.print(obj);
+    }
+}
 
+//INPUT
+5
+20 40 Hello A 4.5
+//OUTPUT
+[20, 40, Hello, A, 4.5]
+
+
+3. ARRAYLIST USING GENERIC TYPE 
+import java.util.*;
+class Main
+{
+    public static void main (String[] args) {
+        ArrayList<Integer> obj = new ArrayList();
+        obj.add(20);
+        obj.add(40);
+        obj.add(50);                                  //int this we can't give the float or string as input it through error : double cannot be converted int integer
+        System.out.print(obj);
+    }
+}
+
+//OUTPUT
+[20, 40, 50]
+
+
+4. ARRAYLIST BY APPEND DATA IN LIST
+import java.util.*;
+class Main
+{
+    public static void main (String[] args) {
+        ArrayList obj = new ArrayList();
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        for(int i=0;i<n;i++)
+        obj.add(sc.next());
+        System.out.println(obj);
+        obj.add(1, 50);
+        System.out.println(obj);
+    }
+}
+
+//INPUT
+5
+10 Hello A 3.5 60
+//OUTPUT
+[10, Hello, A, 3.5, 60]
+[10, 50, Hello, A, 3.5, 60]
+
+
+5. ARRAYLIST BY GET THE INDEX ELEMENT
+import java.util.*;
+class Main
+{
+    public static void main (String[] args) {
+        ArrayList obj = new ArrayList();
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        for(int i=0;i<n;i++)
+        obj.add(sc.nextInt());
+        System.out.println(obj);
+        obj.add(1, 50);
+        System.out.println(obj);
+        System.out.println(obj.get(3));
+    }
+}
+
+//INPUT
+5
+10 20 30 40 50
+//OUTPUT
+[10, 20, 30, 40, 50]
+[10, 50, 20, 30, 40, 50]
+30
+
+
+6. ARRAYLIST REPLACE ELEMENTS (USING SET)
+import java.util.*;
+class Main
+{
+    public static void main (String[] args) {
+        ArrayList obj = new ArrayList();
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        for(int i=0;i<n;i++)
+        obj.add(sc.nextInt());
+        System.out.println(obj);
+        obj.add(1, 50);
+        System.out.println(obj);
+        System.out.println(obj.get(3));
+        obj.set(1, 100);
+        System.out.println(obj);
+    }
+}
+
+//INPUT
+5
+10 20 30 40 50
+//OUTPUT
+[10, 20, 30, 40, 50]
+[10, 50, 20, 30, 40, 50]
+30
+[10, 100, 20, 30, 40, 50]
+
+
+7. ARRAYLIST TO REMOVE ELEMENTS
+import java.util.*;
+class Main
+{
+    public static void main (String[] args) {
+        ArrayList obj = new ArrayList();
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        for(int i=0;i<n;i++)
+        obj.add(sc.nextInt());
+        System.out.println(obj);
+        obj.add(1, 50);
+        System.out.println(obj);
+        System.out.println(obj.get(3));
+        obj.set(1, 100);
+        System.out.println(obj);
+        obj.remove(4);
+        System.out.println(obj);
+    }
+}
+
+//INPUT
+5
+10 20 30 40 50
+//OUTPUT
+10 20 30 50
+
+
+8. 
