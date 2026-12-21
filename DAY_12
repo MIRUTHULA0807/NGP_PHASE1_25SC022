@@ -404,3 +404,26 @@ Total Amount: Rs. 5000
 Discount: 20%
 Discount Amount: Rs. 1000
 Final Bill Amount: Rs. 4000
+
+
+14. PRACTICE QUESTION 
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        ArrayList<Integer> obj = new ArrayList();
+        Scanner sc = new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[] = new int[n];
+        for(int i=0;i<n;i++)
+        {
+            obj.add(sc.nextInt());
+        }
+        int val = sc.nextInt();
+        int in = sc.nextInt();
+        obj.add(in,val);
+        for(int m:obj)
+        System.out.print(m+" ");
+        sc.close();
+    }
+}
+
