@@ -616,3 +616,100 @@ class Main
         System.out.println("10. clear() : "+q);
     }
 }
+
+
+5. 
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) 
+    {
+        TreeSet<Integer> obj = new TreeSet<>();
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        for(int i=0;i<n;i++)
+        {
+            obj.add(sc.nextInt());
+        }
+        for(int m:obj)
+        {
+            System.out.print(m+" ");
+        }
+        sc.close();
+    }
+}
+
+
+6. 
+import java.util.*;
+class Shape
+{
+    void calculateArea(float r)
+    {
+        System.out.printf("Area = %.2f",(3.1416*r*r));
+    }
+    void calculateArea(int l,int b)
+    {
+        System.out.println("Area = "+(l*b));
+    }
+    void calculateArea(int si)
+    {
+        System.out.println("Area = "+(si*si));
+    }
+    public static void main(String[] args) 
+    {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.next();
+        Shape obj = new Shape();
+        switch(s)
+        {
+            case "Circle":
+                float r = sc.nextFloat();
+                obj.calculateArea(r);
+                break;
+            case "Rectangle":
+                int l = sc.nextInt();
+                int b = sc.nextInt();
+                obj.calculateArea(l,b);
+                break;
+            case "Square":
+                int si = sc.nextInt();
+                obj.calculateArea(si);
+                break;
+        }
+
+    }
+}
+
+7. 
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) 
+    {
+        LinkedList<Integer> obj = new LinkedList<>();
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int ct=0;
+        for(int i=0;i<n;i++)
+        {
+            obj.add(sc.nextInt());
+        }
+        for(int m:obj)
+        {
+            if(m!=0)
+            {
+                System.out.print(m+" ");
+            }
+            else if(m==0)
+            {
+                ct++;
+            }
+        }
+        for(int i=0;i<ct;i++)
+        {
+            System.out.print("0"+" ");
+        }
+        sc.close();
+    }
+}
