@@ -1,0 +1,151 @@
+RECURSION
+1. HEAD RECURSION
+import java.util.*;
+class Main
+{
+    static void display(int n)
+    {
+        if(n>0)
+        {
+            display(n-1);
+            System.out.println("Recursive : "+n);
+        }
+    }
+    public static void main (String[] args) 
+    {
+        int n=3;
+        display(n);
+    }
+}
+
+//OUTPUT
+Recursive : 1
+Recursive : 2
+Recursive : 3
+
+
+2. TAIL RECURSION
+import java.util.*;
+class Main
+{
+    static void display(int n)
+    {
+        if(n>0)
+        {
+            System.out.println("Recursive : "+n);
+            display(n-1);
+        }
+    }
+    public static void main (String[] args) 
+    {
+        int n=3;
+        display(n);
+    }
+}
+
+//OUTPUT
+Recursive : 3
+Recursive : 2
+Recursive : 1
+
+
+3. SUM OF N NATURAL NUMBER
+import java.util.*;
+class Main
+{
+    static int sum(int n)
+    {
+        if(n==0)
+        return 0;
+        int res = sum(n-1);
+        return n+res;
+    }
+    public static void main (String[] args) 
+    {
+        Scanner sc = new Scanner(System.in);
+        int n=sc.nextInt();
+        int s = sum(n);
+        System.out.println("Sum of n natural number : "+s);
+    }
+}
+
+//INPUT
+5
+//OUTPUT
+Sum of n natural number : 15
+
+
+4. FACTORIAL OF GIVEN NUMBER (USING RECURSION)
+import java.util.*;
+class Main
+{
+    static int fact(int n)
+    {
+        if(n==0 || n==1)
+        return 1;
+        return n*fact(n-1);
+    }
+    public static void main (String[] args) 
+    {
+        Scanner sc = new Scanner(System.in);
+        int n=sc.nextInt();
+        int s = fact(n);
+        System.out.println("Factorial of n natural number : "+s);
+    }
+}
+
+//INPUT
+5
+//OUTPUT
+Factorial of n natural number : 120
+
+
+5. FIBBONCCI SERIES
+import java.util.*;
+class Main
+{
+    static int fib(int n)
+    {
+        if(n==0 || n==1)
+        return n;
+        return fib(n-1)+fib(n-2);
+    }
+    public static void main (String[] args) 
+    {
+        Scanner sc = new Scanner(System.in);
+        int n=sc.nextInt();
+        int s = fib(n);
+        System.out.println("Fibonacci Series N : "+s);
+    }
+}
+
+//INPUT
+8
+//OUTPUT
+Fibonacci Series N : 21
+
+
+6. PRODUCT OF DIGIT
+import java.util.*;
+class Main
+{
+    static int pd(int n)
+    {
+        if (n==0)
+        return 1;
+        int d = pd(n/10);
+        return d*(n%10);
+        
+    }
+    public static void main (String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int ans = pd(n);
+        System.out.print(ans);
+    }
+}
+
+//INPUT
+456
+//OUTPUT
+120
