@@ -1,0 +1,143 @@
+RECURSION
+1. SUM OF N NUMBERS USING RECURSION
+import java.util.*;
+class Main
+{
+    static int sum(int arr[],int n)
+    {
+        if(n==0)
+        return 0;
+        return arr[n-1]+sum(arr,n-1);
+    }
+    public static void main (String[] args) 
+    {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int arr[] = new int[n];
+        for(int i=0;i<n;i++)
+        {
+            arr[i]=sc.nextInt();
+        }
+        int s = sum(arr,n);
+        System.out.print("Sum: "+s);
+    }   
+}
+
+//INPUT
+5
+10 20 30 40 50
+//OUTPUT
+Sum : 150
+
+
+2. MAXIMUM NUMBER IN ARRAY (USING RECURSION)
+import java.util.*;
+class Main
+{
+    static int max(int arr[],int n)
+    {
+        if(n==1)
+        return arr[0];
+        int res= max(arr,n-1);
+        if(arr[n-1]>res)
+        return arr[n-1];
+        return res;
+    }
+    public static void main (String[] args) 
+    {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int arr[] = new int[n];
+        for(int i=0;i<n;i++)
+        {
+            arr[i]=sc.nextInt();
+        }
+        int s = max(arr,n);
+        System.out.print("Maximum number in array: "+s);
+    }
+}
+
+//INPUT
+5
+10 20 30 40 50
+//OUTPUT
+Maximum number in array: 50
+
+
+3. REVERSE THE ARRAY (USING RECURSION)
+import java.util.*;
+class Main
+{
+    static void rev(int arr[],int n1, int n2)  
+    {
+        if(n1>=n2)
+        return ;
+        int temp=arr[n1];
+        arr[n1]=arr[n2];
+        arr[n2]=temp;
+        rev(arr,n1+1,n2-1);
+    }
+    public static void main (String[] args) 
+    {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int arr[] = new int[n];
+        for(int i=0;i<n;i++)
+        {
+            arr[i]=sc.nextInt();
+        }
+        int n1 =0;
+        int n2 =n-1;
+        rev(arr,n1,n2);
+        for(int m:arr)
+        System.out.print(m+" ");
+    }
+}
+
+//INPUT
+5
+10 20 30 40 50
+//OUTPUT
+50 40 30 20 10
+
+
+4. MAXIMUM CONSICUTIVE 0'S (USING RECURSION)
+import java.util.*;
+class Main
+{
+    static int mcz(int arr[],int n, int max,int fin)  
+    {
+        if(n==arr.length)
+        return fin;
+        if(arr[n]==0)
+        {
+            max++;
+            if(max>fin)
+            fin=max;
+        }
+        else
+        max=0;
+        return mcz(arr,n+1,max,fin);
+    }
+    public static void main (String[] args) 
+    {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int arr[] = new int[n];
+        for(int i=0;i<n;i++)
+        {
+            arr[i]=sc.nextInt();
+        }
+        int s = mcz(arr,0,0,0);
+        System.out.print("Maximum consiqutive 0 : "+s);
+    }
+}
+
+//INPUT
+5
+0 1 0 0 1
+//OUTPUT
+Maximum consiqutive 0 : 2
+
+
+5. 
