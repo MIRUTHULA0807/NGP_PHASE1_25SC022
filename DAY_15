@@ -169,4 +169,21 @@ MIRUTHULA
 ALUHTURIM
 
 
-6. 
+6. SUM OF SQUARE OF DIGITS 
+import java.util.*;
+public class Main {
+    static int pow(int n)
+    {
+        if(n==0)
+        return 0;
+        int d = n%10;
+        return (d*d)+pow(n/10);
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int s = pow(n);
+        System.out.print("Path power total: "+s);
+        sc.close();
+    }
+}
