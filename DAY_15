@@ -140,4 +140,33 @@ class Main
 Maximum consiqutive 0 : 2
 
 
-5. 
+5. STRING REVERSE (USING RECURSION)
+import java.util.*;
+class Main
+{
+    static void str(char[] ch,int s, int e)  
+    {
+        if(s>=e)
+        return;
+        char temp=ch[s];
+        ch[s]=ch[e];
+        ch[e]=temp;
+        str(ch,s+1,e-1);
+    }
+    public static void main (String[] args) 
+    {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.next();
+        char ch[] = s.toCharArray();
+        str(ch,0,ch.length-1);
+        System.out.print(new String(ch));
+    }
+}
+
+//INPUT
+MIRUTHULA
+//OUTPUT
+ALUHTURIM
+
+
+6. 
