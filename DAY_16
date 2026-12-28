@@ -815,3 +815,37 @@ class Main
         obj.display();
     }
 }
+
+
+13. PRACTICE QUESTION
+import java.util.*;
+
+public class Main 
+{
+    public static void main(String[] args) 
+    {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        if(n==1)
+        {
+            System.out.print(true);
+            return;
+        }
+        if(n<0 || n%4!=0)
+        {
+        System.out.print("false");
+        return;
+        }
+        while(n>0)
+        {
+            if(n==1)
+            {
+                System.out.println(true);
+                return;
+            }
+            n = n/4;
+        }
+        System.out.print("false");
+        sc.close();
+    }
+}
