@@ -849,3 +849,36 @@ public class Main
         sc.close();
     }
 }
+
+
+14. PRACTICE QUESTION
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if(!sc.hasNextInt()) return;
+        int n= sc.nextInt();
+        int arr[] = new int[n];
+        for(int i=0;i<n;i++)
+        {
+            arr[i] = sc.nextInt();
+        }
+        boolean[] pre = new boolean[n+1];
+        for(int i=0;i<n;i++)
+        {
+            if(arr[i]>=1 && arr[i]<=n)
+            pre[arr[i]]=true;
+        }
+        int min = n+1;
+        for(int i=1;i<=n;i++)
+        {
+            if(!pre[i]){
+            min=i;
+            break;
+            }
+        }
+        System.out.print(min);
+        sc.close();
+    }
+}
