@@ -1,0 +1,66 @@
+1. CIRCULAR DOUBLY LINKED LIST
+import java.util.*;
+class Node
+{
+	int data;
+	Node next,prev;
+	Node(int d)
+	{
+		this.data=d;           //10 ->add=1000
+		this.next=null;   
+		this.prev = null;
+	}
+}
+class Main
+{
+	Node head,tail;
+	void insert(int d)
+	{
+		Node n= new Node(d);       //20 -> add=2000
+		if(head==null)
+		{
+			head = n;
+			tail = n;
+			tail.next=head;
+		}
+		else
+		{
+			tail.next=n;         //1000.nextpart=2000
+			n.prev=tail;         //newnode.prev = 1000(tail)
+			n.next=head;         //newnode.next = 1000(head)
+			head.prev=n;         //(head)1000.prev = 2000(n)
+			tail=n;              // tail(1000) -> moves to the last inserted node.
+		}
+	}
+	void display()
+	{
+		if(head==null)
+		{
+			System.out.println("Circular Doubly linked list is empty");
+			return;
+		}
+		else
+		{
+			Node tail=head;
+			do {
+				System.out.print(tail.data+" ");
+				tail=tail.next;
+			} while(tail!=head);
+		}
+	}
+	public static void main (String[] args)
+	{
+		Scanner sc = new Scanner(System.in);
+		int d = sc.nextInt();
+		Main obj = new Main();
+		while(d!=-1)
+		{
+			obj.insert(d);
+			d = sc.nextInt();
+		}
+		obj.display();
+	}
+}
+
+
+2. 
