@@ -748,4 +748,177 @@ class Main
 }
 
 
-10. CIRCULAR DOUBLY LINKED LIST INSERT AT FIRST
+10. PRACTICE QUESTION
+import java.util.*;
+class Node
+{
+    int data;
+    Node next;
+    Node(int d)
+    {
+        this.data=d;
+        this.next=null;
+    }
+}
+public class Main 
+{
+    Node head;
+    void insert(int d)
+    {
+        Node n = new Node(d);
+        if(head==null)
+        {
+            head=n;
+        }
+        else
+        {
+            Node temp = head;
+            while(temp.next!=null)
+            {
+                temp=temp.next;
+            }
+            temp.next=n;
+        }
+    }
+    void rev(int l,int r)
+    {
+        if(l==r)
+        {
+            return;
+        }
+        Node dum = new Node(0);
+        dum.next=head;
+        Node prev =dum;
+        for(int i=1;i<l;i++)
+        {
+            prev = prev.next;
+        }
+        Node curr = prev.next;
+        for(int i=0;i<r-l;i++)
+        {
+            Node nex = curr.next;
+            curr.next = nex.next;
+            nex.next = prev.next;
+            prev.next = nex;
+        }
+        head = dum.next;
+    }
+    void display()
+    {
+        Node temp=head;
+        while(temp!=null)
+        {
+            System.out.print(temp.data+" ");
+            temp=temp.next;
+        }
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n1 = sc.nextInt();
+        Main obj = new Main();
+        for(int i=0;i<n1;i++)
+        {
+            int d = sc.nextInt();
+            obj.insert(d);
+        }
+        int l = sc.nextInt();
+        int r = sc.nextInt();
+        obj.rev(l,r);
+        obj.display();
+        sc.close();
+    }
+}
+
+
+11. PRACTICE QUESTION
+import java.util.*;
+class Node
+{
+    int data;
+    Node next;
+    Node(int d)
+    {
+        this.data=d;
+        this.next=null;
+    }
+}
+public class Main 
+{
+    Node head,tail;
+    void insert(int d)
+    {
+        Node n = new Node(d);
+        if(head==null)
+        {
+            head=tail=n;
+        }
+        else
+        {
+            tail.next=n;
+            tail=n;
+        }
+    }
+    static Node merge(Node a, Node b)
+    {
+        Node dum = new Node(0);
+        Node temp = dum;
+        while(a!=null && b!=null)
+        {
+            if(a.data <= b.data)
+            {
+                temp.next=a;
+                a=a.next;
+            }
+            else
+            {
+                temp.next=b;
+                b=b.next;
+            }
+            temp = temp.next;
+        }
+        if(a!=null)
+        {
+            temp.next=a;
+        }
+        if(b!=null)
+        {
+            temp.next=b;
+        }
+        return dum.next;
+    }
+    void display(Node head)
+    {
+        Node temp = head;
+        while(temp!=null)
+        {
+            System.out.print(temp.data+" ");
+            temp=temp.next;
+        }
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int k = sc.nextInt();
+        Node result = null;
+        for(int i=0;i<k;i++)
+        {
+            if(!sc.hasNext())
+            {
+                break;
+            }
+            String s = sc.next();
+            Main obj = new Main();
+            String[] arr = s.split(",");
+            for(String x:arr)
+            {
+                obj.insert(Integer.parseInt(x));
+            }
+            result = merge(result,obj.head);
+        }
+        Main obj = new Main();
+        obj.display(result);
+        sc.close();
+    }
+}
+
+
+
