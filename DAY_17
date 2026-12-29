@@ -748,7 +748,87 @@ class Main
 }
 
 
-10. PRACTICE QUESTION
+10. CIRCULAR DOUBLY LINKED LIST INSERT AT FIREST
+import java.util.*;
+class Node
+{
+	int data;
+	Node next,prev;
+	Node(int d)
+	{
+		this.data=d;
+		this.next=null;
+		this.prev=null;
+	}
+}
+class Main
+{
+	Node head,tail;
+	void insert(int d)
+	{
+		Node n= new Node(d);
+		if(head==null)
+		{
+			head = n;
+			tail = n;
+			tail.next=head;
+		}
+		else
+		{
+			tail.next=n;
+			tail=n;
+			tail.next=head;
+		}
+	}
+	void iap(int p, int d1)
+	{
+	    Node n = new Node(d1);
+	    if(p==1)
+	    {
+	        n.next=head;
+	        head.prev=n;
+	        head=n;
+	        head.prev=tail;
+	        tail.next=head;
+	        return;
+	    }
+	}
+	void display()
+	{
+		if(head==null)
+		{
+			System.out.println("Circular Doubly linked list is empty");
+			return;
+		}
+		else
+		{
+			Node tail=head;
+			do
+            {
+                System.out.print(tail.data+" ");
+                tail=tail.next;
+            }while(tail!=head);
+		}
+	}
+	public static void main (String[] args)
+	{
+		Scanner sc = new Scanner(System.in);
+		int d = sc.nextInt();
+		Main obj = new Main();
+		while(d!=-1)
+		{
+			obj.insert(d);
+			d = sc.nextInt();
+		}
+		int p=sc.nextInt();
+		int d1 = sc.nextInt();
+		obj.iap(p,d1);
+		obj.display();
+	}
+}
+
+
+11. PRACTICE QUESTION
 import java.util.*;
 class Node
 {
@@ -830,7 +910,7 @@ public class Main
 }
 
 
-11. PRACTICE QUESTION
+12. PRACTICE QUESTION
 import java.util.*;
 class Node
 {
@@ -919,6 +999,3 @@ public class Main
         sc.close();
     }
 }
-
-
-
