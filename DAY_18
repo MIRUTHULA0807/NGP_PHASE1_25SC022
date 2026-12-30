@@ -1,0 +1,200 @@
+1. STACK USING ARRAY -> PUSH, POP, PEEK, DISPLAY
+import java.util.*;
+class Stack
+{
+	int n1;
+	int arr[];
+	int top;
+	Stack(int size)
+	{
+		this.n1=size;
+		arr=new int[size];
+		top=-1;
+	}
+	void push(int n)
+	{
+		if(top==n-1)
+		{
+			System.out.println("Stack Overflow");
+			return;
+		}
+		arr[++top]=n;
+		System.out.print(arr[top]+" ");
+	}
+	void pop()
+	{
+		if(top==-1)
+		{
+			System.out.println("Stack is Underflow");
+			return;
+		}
+		System.out.println(arr[top]+" ");
+		top--;
+	}
+	void peek()
+	{
+		if(top==-1)
+		{
+			System.out.println("Stack is Underflow");
+			return;
+		}
+		System.out.println(arr[top]+" ");
+	}
+	void display()
+	{
+		if(top==-1)
+		{
+			System.out.println("Stack is Underflow");
+			return;
+		}
+		for(int i=top; i>=0; i--)
+		{
+			System.out.print(arr[i]+" ");
+			System.out.println();
+		}
+	}
+}
+class Main
+{
+	public static void main (String[] args) {
+		Scanner sc = new Scanner(System.in);
+		int size = sc.nextInt();
+		Stack obj = new Stack(size);
+		while(true)
+		{
+			System.out.println("1. PUSH ");
+			System.out.println("2. POP ");
+			System.out.println("3. PEEK ");
+			System.out.println("4. DISPLAY ");
+			System.out.println("5. EXIT ");
+			System.out.println("Enter your choice");
+			int choice = sc.nextInt();
+			switch(choice)
+			{
+			case 1:
+				System.out.println("Enter element for push");
+				int n = sc.nextInt();
+				obj.push(n);
+				break;
+			case 2:
+				obj.pop();
+				break;
+			case 3:
+				obj.peek();
+				break;
+			case 4:
+				obj.display();
+				break;
+			case 5:
+				return;
+			default:
+				System.out.println("Invalid postion");
+			}
+		}
+	}
+}
+
+
+2. STACK USING LINKED LIST -> PUSH, POP, PEEK, DISPLAY
+import java.util.*;
+class Node 
+{
+    int data;
+    Node next;
+    Node(int d)
+    {
+        this.data=d;
+        this.next=null;
+    }
+}
+
+class Stack
+{
+    private Node top;
+	Stack()
+	{
+		this.top=null;
+	}
+	void push(int d)
+	{
+	    Node n = new Node(d);
+	    n.next=top;
+	    top=n;
+		System.out.println(top.data+" ");
+	}
+	void pop()
+	{
+		if(top==null)
+		{
+			System.out.println("Stack is Underflow");
+			return;
+		}
+		int value = top.data;
+		top=top.next;
+		System.out.println(value+" ");
+	}
+	void peek()
+	{
+		if(top==null)
+		{
+			System.out.println("Stack is Underflow");
+			return;
+		}
+		System.out.println(top.data+" ");
+	}
+	void display()
+	{
+		if(top==null)
+		{
+			System.out.println("Stack is Underflow");
+			return;
+		}
+		Node temp=top;
+		while(temp!=null)
+		{
+		    System.out.println(temp.data+" ");
+		    temp=temp.next;
+		}
+	}
+}
+class Main
+{
+	public static void main (String[] args) {
+		Scanner sc = new Scanner(System.in);
+		Stack obj = new Stack();
+		while(true)
+		{
+			System.out.println("1. PUSH ");
+			System.out.println("2. POP ");
+			System.out.println("3. PEEK ");
+			System.out.println("4. DISPLAY ");
+			System.out.println("5. EXIT ");
+			System.out.println("Enter your choice");
+			int choice = sc.nextInt();
+			switch(choice)
+			{
+			case 1:
+				System.out.println("Enter element for push");
+				int d = sc.nextInt();
+				obj.push(d);
+				break;
+			case 2:
+				obj.pop();
+				break;
+			case 3:
+				obj.peek();
+				break;
+			case 4:
+				obj.display();
+				break;
+			case 5:
+				return;
+			default:
+				System.out.println("Invalid postion");
+			}
+		}
+	}
+}
+
+
+3. 
