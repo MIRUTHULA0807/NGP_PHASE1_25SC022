@@ -338,4 +338,106 @@ public class Main
 }
 
 
-5. 
+5. PRACTICE QUESTION
+import java.util.*;
+class Node
+{
+    int data;
+    Node next;
+    Node(int d)
+    {
+        this.data=d;
+        this.next=null;
+    }
+}
+public class Main 
+{
+    Node head,tail;
+    void insert(int d)
+    {
+        Node n = new Node(d);
+        if(head==null)
+        {
+            head=n;
+            tail=n;
+        }
+        else
+        {
+            tail.next=n;
+            tail=n;
+        }
+    }
+    boolean palindrome()
+    {
+        Node slow=head;
+        Node fast =head;
+        while(fast!=null && fast.next!=null)
+        {
+            slow=slow.next;
+            fast=fast.next.next;
+        }
+        if(fast!=null)
+        {
+            slow=slow.next;
+        }
+        Node prev=null;
+        while(slow!=null)
+        {
+            Node newnode = slow.next;
+            slow.next=prev;
+            prev=slow;
+            slow=newnode;
+        }
+        Node first=head;
+        Node sec=prev;
+        while(sec!=null)
+        {
+            if(first.data != sec.data)
+            {
+                return false;
+            }
+            first=first.next;
+            sec=sec.next;
+        }
+        return true;
+    }
+    public static void main(String[] args) 
+    {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        Main obj = new Main();
+        for(int i=0;i<n;i++)
+        {
+            int d = sc.nextInt();
+            obj.insert(d);
+        }
+        System.out.print(obj.palindrome());
+        sc.close();
+    }
+}
+
+
+6. PRACTICE QUESTION
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine();
+        StringBuilder result = new StringBuilder();
+        for(int i=0;i<s.length();i++)
+        {
+            char ch = s.charAt(i);
+            if(result.length()>0&&result.charAt(result.length()-1)==ch)
+            {
+                result.deleteCharAt(result.length()-1);
+            }
+            else
+            {
+                result.append(ch);
+            }
+        }
+        System.out.print(result);
+        sc.close();
+    }
+}
