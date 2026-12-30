@@ -255,4 +255,87 @@ class Main
 }
 
 
-4. 
+4. QUEUE USING ARRAY
+import java.util.*;
+class Queue
+{
+    int rear, front;
+    int arr[];
+    int n;
+    Queue(int size)
+    {
+        this.n=size;
+        arr=new int[size];
+        this.rear=-1;
+        this.front=0;
+    }
+    void enqueue(int d)
+    {
+        if(rear==n-1)
+        {
+            System.out.println("Queue is full");
+            return;
+        }
+        arr[++rear]=d;
+        System.out.println("Enqueue: "+arr[rear]);
+    }
+    void dequeue()
+    {
+        if(front>rear)
+        {
+            System.out.println("Queue is empty");
+            return;
+        }
+        System.out.println("Dequeue: "+arr[front++]);
+    }
+    void display()
+    {
+        if(front>rear)
+        {
+            System.out.println("Queue is empty");
+            return;
+        }
+        for(int i=front;i<=rear;i++)
+        {
+            System.out.println(arr[i]+" ");
+        }
+    }
+}
+public class Main
+{
+    public static void main (String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        Queue obj = new Queue(n);
+        while(true)
+        {
+            System.out.println("1. Enqueue");
+            System.out.println("2. Dequeue");
+            System.out.println("3. Display");
+            System.out.println("4. Exit");
+            System.out.println("Enter choice: ");
+            int c = sc.nextInt();
+            switch(c)
+            {
+                case 1:
+                    System.out.println("Enter element");
+                    int d = sc.nextInt();
+                    obj.enqueue(d);
+                    break;
+                case 2:
+                    obj.dequeue();
+                    break;
+                case 3:
+                    obj.display();
+                    break;
+                case 4:
+                    return;
+                default:
+                System.out.print("Invalid choice");
+            }
+        }
+    }
+}
+
+
+5. 
