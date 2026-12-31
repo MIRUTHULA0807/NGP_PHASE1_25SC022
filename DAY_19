@@ -157,4 +157,141 @@ public class Main
 }
 
 
-3. 
+3. REVERSE THE NUMBES USING STACK
+import java.util.*;
+class Stack
+{
+    int n;
+    int arr[];
+    int top;
+	Stack(int size)
+	{
+	    this.n=size;
+	    arr=new int[n];
+	    this.top=-1;
+	}
+	void push(int d)
+	{
+        if(top==n-1)
+        {
+            System.out.print("Stack Overflow");
+            return;
+        }
+        else
+        {
+            arr[++top] = d;
+        }
+	}
+	int pop()
+	{
+        if(top==-1)
+        {
+            System.out.print("Stack is empty");
+            return '\0';
+        }
+        return arr[top--];
+	}
+}
+public class Main
+{
+	public static void main (String[] args) 
+	{
+		Scanner sc = new Scanner(System.in);
+		int n = sc.nextInt();
+	    Stack obj = new Stack(50);
+	    String str = String.valueOf(n);
+		for(int i=0;i<str.length();i++)
+		{
+		    obj.push(str.charAt(i)-'0');
+		}
+		while(obj.top!=-1)
+		{
+		    System.out.print(obj.pop());
+		}
+	}
+}
+
+
+4. 
+import java.util.*;
+class Queue
+{
+    Stack<Integer> s1 = new Stack<>();
+    Stack<Integer> s2 = new Stack<>();
+    void push(int d)
+    {
+        s1.push(d);
+    }
+    int pop()
+    {
+        if(s2.isEmpty())
+        {
+            while(!s1.isEmpty())
+            {
+                s2.push(s1.pop());
+            }
+        }
+        return s2.pop();
+    }
+    int peek()
+    {
+        if(s2.isEmpty())
+        {
+            while(!s1.isEmpty())
+            {
+                s2.push(s1.pop());
+            }
+        }
+        return s2.peek();
+    }
+    boolean empty()
+    {
+        return s1.isEmpty() && s2.isEmpty();
+    }
+}
+public class Main
+{
+	public static void main (String[] args) 
+	{
+		Scanner sc = new Scanner(System.in);
+		Queue q = new Queue();
+        while(true)
+        {
+            System.out.println("1. PUSH");
+            System.out.println("2. POP");
+            System.out.println("3. PEEK");
+            System.out.println("4. EMPTY");
+            System.out.println("5. EXIT");
+            System.out.println("Enter choice");
+            int ch = sc.nextInt();
+            switch(ch)
+            {
+                case 1:
+                    System.out.println("Enter element");
+                    int d = sc.nextInt();
+                    q.push(d);
+                    System.out.println("Inserted: "+d);
+                    break;
+                case 2:
+                    if(!q.empty())
+                    System.out.println("Deleted :"+q.pop());
+                    else 
+                    System.out.println("Queue is empty");
+                    break;
+                case 3:
+                    if(!q.empty())
+                    System.out.println("First element :"+q.peek());
+                    else 
+                    System.out.println("Queue is empty");
+                    break;
+                case 4:
+                    System.out.println(q.empty());
+                    break;
+                case 5:
+                    return;
+                default :
+                System.out.println("Invalid choice");
+            }
+        }
+	}
+}
